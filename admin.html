@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Mensajes de Contacto</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin-body">
+    <div class="admin-container">
+        <h1 class="admin-title">📬 Panel de Administración</h1>
+        <p class="admin-subtitle">Gestión de mensajes de contacto - Proyecto Huellitas</p>
+        
+        <div class="admin-stats">
+            <div class="admin-stat-card">
+                <h3 id="totalMensajes">0</h3>
+                <p>Total de Mensajes</p>
+            </div>
+            <div class="admin-stat-card admin-stat-danger">
+                <h3 id="mensajesNuevos">0</h3>
+                <p>Sin Leer</p>
+            </div>
+            <div class="admin-stat-card admin-stat-info">
+                <h3 id="mensajesLeidos">0</h3>
+                <p>Leídos</p>
+            </div>
+        </div>
+        
+        <div class="admin-controles">
+            <button class="admin-btn admin-btn-primary" onclick="marcarTodosLeidos()">✓ Marcar Todos como Leídos</button>
+            <button class="admin-btn admin-btn-danger" onclick="eliminarTodos()">🗑️ Eliminar Todos</button>
+            <button class="admin-btn admin-btn-secondary" onclick="exportarCSV()">📥 Exportar CSV</button>
+        </div>
+        
+        <div class="admin-filtros">
+            <button class="admin-filtro-btn active" onclick="filtrarMensajes('todos')">Todos</button>
+            <button class="admin-filtro-btn" onclick="filtrarMensajes('no-leidos')">No Leídos</button>
+            <button class="admin-filtro-btn" onclick="filtrarMensajes('leidos')">Leídos</button>
+        </div>
+        
+        <div id="listaMensajes"></div>
+    </div>
+
+    <script>
+        let mensajes = [];
+        let filtroActual = 'todos';
+        
+        function cargarMensajes() {
+            mensajes = JSON.parse(localStorage.getItem('mensajesContacto')) || [];
+            mensajes.sort((a, b) => b.id - a.id);
+            actualizarEstadisticas();
+            mostrarMensajes();
+        }
+        
+        function actualizarEstadisticas() {
+            const noLeidos = mensajes.filter(m => !m.leido).length;
+            const leidos = mensajes.filter(m => m.leido).length;
+            
+            document.getElementById('totalMensajes').textContent = mensajes.length;
+            document.getElementById('mensajesNuevos').textContent = noLeidos;
+            document.getElementById('mensajesLeidos').textContent = leidos;
+        }
+        
+        function mostrarMensajes() {
+            const container = document.getElementById('listaMensajes');
+            
+            let mensajesFiltrados = mensajes;
+            if (filtroActual === 'no-leidos') {
+                mensajesFiltrados = mensajes.filter(m => !m.leido);
+            } else if (filtroActual === 'leidos') {
+                mensajesFiltrados = mensajes.filter(m => m.leido);
+            }
+            
+            if (mensajesFiltrados.length === 0) {
+                container.innerHTML = `
+                    <div class="admin-empty-state">
+                        <svg viewBox="0 0 100 100" fill="currentColor" class="admin-empty-icon">
+                            <circle cx="50" cy="40" r="25" opacity="0.3"/>
+                            <rect x="30" y="70" width="40" height="5" rx="2" opacity="0.3"/>
+                        </svg>
+                        <h3>No hay mensajes</h3>
+                        <p>Los mensajes de contacto aparecerán aquí</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = mensajesFiltrados.map(mensaje => `
+                <div class="admin-mensaje-card ${!mensaje.leido ? 'admin-no-leido' : ''}">
+                    <div class="admin-mensaje-header">
+                        <div class="admin-mensaje-info">
+                            <h3 class="admin-mensaje-nombre">
+                                ${mensaje.nombre}
+                                <span class="admin-badge ${!mensaje.leido ? 'admin-badge-nuevo' : 'admin-badge-leido'}">
+                                    ${!mensaje.leido ? 'NUEVO' : 'Leído'}
+                                </span>
+                            </h3>
+                            <div class="admin-mensaje-meta">
+                                📅 ${mensaje.fecha} | 📧 ${mensaje.email} | 📱 ${mensaje.telefono}
+                            </div>
+                        </div>
+                        <div class="admin-mensaje-acciones">
+                            ${!mensaje.leido ? 
+                                `<button class="admin-btn admin-btn-primary admin-btn-small" onclick="marcarLeido(${mensaje.id})">Marcar Leído</button>` :
+                                `<button class="admin-btn admin-btn-secondary admin-btn-small" onclick="marcarNoLeido(${mensaje.id})">Marcar No Leído</button>`
+                            }
+                            <button class="admin-btn admin-btn-danger admin-btn-small" onclick="eliminarMensaje(${mensaje.id})">Eliminar</button>
+                        </div>
+                    </div>
+                    <div class="admin-mensaje-contenido">
+                        <p><strong>Asunto:</strong> ${obtenerTextoAsunto(mensaje.asunto)}</p>
+                        <p><strong>Mensaje:</strong></p>
+                        <p class="admin-mensaje-texto">${mensaje.mensaje}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function obtenerTextoAsunto(valor) {
+            const asuntos = {
+                'adopcion': 'Quiero Adoptar',
+                'voluntariado': 'Quiero ser Voluntario',
+                'donacion': 'Consulta sobre Donaciones',
+                'apadrinamiento': 'Apadrinamiento',
+                'transito': 'Hogar de Tránsito',
+                'rescate': 'Reportar Rescate',
+                'otro': 'Otro'
+            };
+            return asuntos[valor] || valor;
+        }
+        
+        function marcarLeido(id) {
+            mensajes = mensajes.map(m => 
+                m.id === id ? {...m, leido: true} : m
+            );
+            localStorage.setItem('mensajesContacto', JSON.stringify(mensajes));
+            cargarMensajes();
+        }
+        
+        function marcarNoLeido(id) {
+            mensajes = mensajes.map(m => 
+                m.id === id ? {...m, leido: false} : m
+            );
+            localStorage.setItem('mensajesContacto', JSON.stringify(mensajes));
+            cargarMensajes();
+        }
+        
+        function eliminarMensaje(id) {
+            if (confirm('¿Estás seguro de eliminar este mensaje?')) {
+                mensajes = mensajes.filter(m => m.id !== id);
+                localStorage.setItem('mensajesContacto', JSON.stringify(mensajes));
+                cargarMensajes();
+            }
+        }
+        
+        function marcarTodosLeidos() {
+            if (mensajes.length === 0) {
+                alert('No hay mensajes para marcar');
+                return;
+            }
+            mensajes = mensajes.map(m => ({...m, leido: true}));
+            localStorage.setItem('mensajesContacto', JSON.stringify(mensajes));
+            cargarMensajes();
+        }
+        
+        function eliminarTodos() {
+            if (mensajes.length === 0) {
+                alert('No hay mensajes para eliminar');
+                return;
+            }
+            if (confirm('¿Estás seguro de eliminar TODOS los mensajes? Esta acción no se puede deshacer.')) {
+                localStorage.removeItem('mensajesContacto');
+                cargarMensajes();
+            }
+        }
+        
+        function exportarCSV() {
+            if (mensajes.length === 0) {
+                alert('No hay mensajes para exportar');
+                return;
+            }
+            
+            let csv = 'Fecha,Nombre,Email,Teléfono,Asunto,Mensaje,Estado\n';
+            mensajes.forEach(m => {
+                const mensajeLimpio = m.mensaje.replace(/"/g, '""').replace(/\n/g, ' ');
+                csv += `"${m.fecha}","${m.nombre}","${m.email}","${m.telefono}","${obtenerTextoAsunto(m.asunto)}","${mensajeLimpio}","${m.leido ? 'Leído' : 'No leído'}"\n`;
+            });
+            
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `mensajes_huellitas_${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+        }
+        
+        function filtrarMensajes(filtro) {
+            filtroActual = filtro;
+            
+            document.querySelectorAll('.admin-filtro-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            mostrarMensajes();
+        }
+        
+        cargarMensajes();
+        setInterval(cargarMensajes, 30000);
+    </script>
+    <script src="alertas.js"></script>
+</body>
+</html>

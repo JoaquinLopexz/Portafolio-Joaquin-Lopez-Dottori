@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donaciones - Proyecto Huellitas</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+   
+    <header class="header">
+        <div class="header-social">
+            <a href="#" class="social-link" aria-label="Facebook">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                </svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Instagram">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+            </a>
+            <a href="#" class="social-link" aria-label="YouTube">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
+            </a>
+        </div>
+
+        <nav class="nav">
+            <a href="PaginaPrincipal.HTML" class="nav-link">Inicio</a>
+            <div class="nav-dropdown">
+                <a href="nosotros.html" class="nav-link">Nosotros ▾</a>
+                <div class="dropdown-content">
+                    <a href="nosotros.html#mision">Misión y Visión</a>
+                    <a href="nosotros.html#equipo">Nuestro Equipo</a>
+                    <a href="nosotros.html#historia">Historia</a>
+                </div>
+            </div>
+        </nav>
+
+        <a href="PaginaPrincipal.HTML" style="text-decoration: none;">
+            <div class="logo">
+                <svg class="logo-icon" width="50" height="50" viewBox="0 0 100 100">
+                    <path d="M30 50 Q30 35, 40 35 Q45 35, 50 45 Q55 35, 60 35 Q70 35, 70 50 Q70 70, 50 85 Q30 70, 30 50 Z" fill="#2d5a3d"/>
+                    <ellipse cx="42" cy="45" rx="3" ry="4" fill="white"/>
+                    <ellipse cx="58" cy="45" rx="3" ry="4" fill="white"/>
+                    <circle cx="50" cy="55" r="3" fill="#1a3d2b"/>
+                </svg>
+                <div class="logo-text">
+                    <h1 class="logo-title">Proyecto Huellitas</h1>
+                    <p class="logo-subtitle">Salvamos vidas, creamos familias</p>
+                </div>
+            </div>
+        </a>
+
+        <nav class="nav">
+            <a href="proyectos.html" class="nav-link">Proyectos</a>
+            <a href="involucrate.html" class="nav-link">Involúcrate</a>
+            <a href="contacto.html" class="nav-link">Contacto</a>
+        </nav>
+
+        <a href="segundapagina.html" class="btn-donate-header">Donación</a>
+    </header>
+
+  
+    <section class="hero-donaciones">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h2 class="hero-title">Tu Ayuda Salva Vidas</h2>
+            <p class="hero-subtitle">Cada aporte nos permite seguir rescatando y transformando historias</p>
+            <a href="#formas-donar" class="btn-hero">Donar Ahora</a>
+        </div>
+    </section>
+
+   
+    <section class="historias">
+    <h2 class="section-title">Historias que Transformamos Juntos</h2>
+    <p class="section-subtitle">Cada donación es parte de una historia de amor y esperanza</p>
+    
+    <div class="historias-grid">
+    <a href="perrito1.html" class="historia-card">
+        <div class="historia-img" style="background-image: url('https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=400');"></div>
+        <p class="historia-nombre">Max</p>
+    </a>
+    <a href="perrito2.html" class="historia-card">
+        <div class="historia-img" style="background-image: url('https://images.unsplash.com/photo-1477884213360-7e9d7dcc1e48?w=400');"></div>
+        <p class="historia-nombre">Luna</p>
+    </a>
+    <a href="perrito3.html" class="historia-card">
+        <div class="historia-img" style="background-image: url('https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=400');"></div>
+        <p class="historia-nombre">Rocky</p>
+    </a>
+    <a href="perrito4.html" class="historia-card">
+        <div class="historia-img" style="background-image: url('https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=400');"></div>
+        <p class="historia-nombre">Coco</p>
+    </a>
+</div>
+</section>
+
+ 
+    <section class="transparencia">
+        <h2 class="section-title-white">Compromiso y Transparencia</h2>
+        <p class="section-subtitle-white">Así destinamos cada peso que nos donás</p>
+        
+        <div class="transparencia-grid">
+            <div class="transparencia-item">
+                <div class="transparencia-icon">🍖</div>
+                <p>Alimentación diaria de todos nuestros perritos rescatados</p>
+            </div>
+            <div class="transparencia-item">
+                <div class="transparencia-icon">💊</div>
+                <p>Tratamientos médicos, vacunas y desparasitación</p>
+            </div>
+            <div class="transparencia-item">
+                <div class="transparencia-icon">🏥</div>
+                <p>Cirugías de emergencia y atención veterinaria</p>
+            </div>
+            <div class="transparencia-item">
+                <div class="transparencia-icon">✂️</div>
+                <p>Castraciones para control de población</p>
+            </div>
+            <div class="transparencia-item">
+                <div class="transparencia-icon">🏠</div>
+                <p>Mantenimiento del refugio y mejoras de infraestructura</p>
+            </div>
+            <div class="transparencia-item">
+                <div class="transparencia-icon">🚑</div>
+                <p>Rescates de emergencia y traslados veterinarios</p>
+            </div>
+        </div>
+    </section>
+
+ 
+    <section class="formas-donar" id="formas-donar">
+        <h2 class="section-title">¿Cómo Podés Ayudar?</h2>
+        
+        <div class="donar-container">
+           
+            <div class="donar-card">
+                <h3 class="donar-titulo">💰 Donación Monetaria</h3>
+                
+                <div class="metodo-pago">
+                    <h4>Transferencia Bancaria</h4>
+                    <div class="datos-bancarios">
+                        <p><strong>Banco:</strong> Banco Nación</p>
+                        <p><strong>Titular:</strong> Proyecto Huellitas</p>
+                        <p><strong>Cuenta Corriente:</strong> 456789012</p>
+                        <p><strong>CBU:</strong> 0110456700045678901234</p>
+                        <p><strong>CUIT:</strong> 30-12345678-9</p>
+                    </div>
+                </div>
+
+                <div class="metodo-pago">
+                    <h4>Mercado Pago</h4>
+                    <p>Alias: proyecto.huellitas</p>
+                    <a href="#" class="btn-metodo-pago">Donar por Mercado Pago</a>
+                </div>
+
+                <div class="metodo-pago">
+                    <h4>Débito Automático</h4>
+                    <p>Colaborá mensualmente con tu tarjeta de crédito</p>
+                    <a href="#" class="btn-metodo-pago">Configurar Débito</a>
+                </div>
+            </div>
+
+            <div class="donar-card">
+                <h3 class="donar-titulo">💊 Medicamentos e Insumos Médicos</h3>
+                <p class="donar-descripcion">Estos son los medicamentos que más necesitamos:</p>
+                
+                <ul class="lista-medicamentos">
+                    <li>Antibióticos (Amoxicilina, Cefalexina)</li>
+                    <li>Antiparasitarios (Ivermectina, Albendazol)</li>
+                    <li>Antiinflamatorios</li>
+                    <li>Sueros (Dextrosa, Solución fisiológica)</li>
+                    <li>Vendas, gasas y material de curación</li>
+                    <li>Jeringas y agujas descartables</li>
+                    <li>Vitaminas y suplementos</li>
+                    <li>Desparasitantes internos y externos</li>
+                </ul>
+                
+                <a href="contacto.html" class="btn-contacto">Contactanos para Coordinar</a>
+            </div>
+
+            
+            <div class="donar-card">
+                <h3 class="donar-titulo">🏠 Insumos para el Refugio</h3>
+                <p class="donar-descripcion">También necesitamos:</p>
+                
+                <ul class="lista-insumos">
+                    <li>Alimento balanceado (cachorro y adulto)</li>
+                    <li>Mantas, frazadas y colchonetas</li>
+                    <li>Platos y bebederos</li>
+                    <li>Correas, collares y arneses</li>
+                    <li>Juguetes resistentes</li>
+                    <li>Productos de limpieza (lavandina, detergente)</li>
+                    <li>Artículos de higiene (champú, toallas)</li>
+                    <li>Materiales de construcción</li>
+                </ul>
+                
+                <a href="contacto.html" class="btn-contacto">Contactanos para Coordinar</a>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="faq">
+        <h2 class="section-title">Preguntas Frecuentes</h2>
+        
+        <div class="faq-container">
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span>¿Cómo puedo hacer una donación?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Podés donar de varias formas: transferencia bancaria, Mercado Pago, débito automático con tarjeta de crédito, o donando insumos y medicamentos. Todas las opciones están detalladas en esta página.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span>¿Puedo obtener un comprobante de mi donación?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Sí, podés solicitar tu comprobante escribiéndonos a donaciones@proyectohuellitas.org. Esto asegura transparencia en cada donación realizada.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span>¿Puedo cancelar mi donación mensual?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Sí, podés dar de baja o modificar el monto de tu colaboración mensual en cualquier momento. Escribinos a info@proyectohuellitas.org y te ayudamos.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span>¿Cómo garantizan la transparencia?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Proyecto Huellitas mantiene sus balances al día y disponibles públicamente. Cada donación se destina específicamente a los cuidados de los perritos rescatados.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span>¿Puedo donar para un perrito específico?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Sí, podés destinar tu donación para el tratamiento médico o cuidado de un perrito en particular. Contactanos para conocer los casos que necesitan ayuda urgente.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span>¿Cómo coordino la entrega de insumos?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Escribinos a donaciones@proyectohuellitas.org indicando qué querés donar, tu zona y un teléfono de contacto. Coordinamos la recepción de tu donación.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="proyectos">
+        <div class="calculadora-donaciones">
+            <h2 class="calculadora-titulo">Calculá tu Impacto</h2>
+            <p class="calculadora-subtitulo">Descubrí cómo tu donación transforma vidas</p>
+            
+            <div class="calculadora-monto">
+                <p style="color: #636e72; font-weight: 600;">Tu Donación:</p>
+                <div id="montoDisplay" class="calculadora-monto-display">$1.000</div>
+            </div>
+            
+            <input 
+                type="range" 
+                id="donacionSlider" 
+                class="calculadora-slider" 
+                min="100" 
+                max="10000" 
+                step="100" 
+                value="1000"
+            >
+            
+            <div class="calculadora-input-container">
+                <label style="font-weight: 600; color: #2d7a4f;">$ </label>
+                <input 
+                    type="number" 
+                    id="donacionInput" 
+                    class="calculadora-input" 
+                    min="100" 
+                    max="10000" 
+                    step="100" 
+                    value="1000"
+                >
+            </div>
+            
+            <div class="calculadora-botones-rapidos">
+                <button class="calculadora-btn-rapido" data-monto="500">$500</button>
+                <button class="calculadora-btn-rapido active" data-monto="1000">$1.000</button>
+                <button class="calculadora-btn-rapido" data-monto="2500">$2.500</button>
+                <button class="calculadora-btn-rapido" data-monto="5000">$5.000</button>
+            </div>
+            
+            <div class="calculadora-impacto">
+                <h3 class="calculadora-impacto-titulo">Con tu donación logramos:</h3>
+                <div id="impactoContainer" class="calculadora-impacto-items">
+                  
+                </div>
+            </div>
+            
+            <button id="btnDonar" class="calculadora-btn-donar">
+                💚 Donar Ahora
+            </button>
+        </div>
+    </section>
+
+    
+    <section class="cta-final">
+        <div class="cta-content">
+            <h2 class="cta-titulo">Cada Aporte Hace la Diferencia</h2>
+            <p class="cta-texto">Con tu ayuda, más perritos tendrán una segunda oportunidad</p>
+            <a href="#formas-donar" class="btn-cta-final">Quiero Donar</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Proyecto Huellitas</h4>
+                <p>Rescatamos perros de la calle y de situaciones de peligro para darles una segunda oportunidad.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Enlaces</h4>
+                <ul>
+                    <li><a href="PaginaPrincipal.HTML">Inicio</a></li>
+                    <li><a href="nosotros.html">Nosotros</a></li>
+                    <li><a href="proyectos.html">Proyectos</a></li>
+                    <li><a href="involucrate.html">Involúcrate</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contacto</h4>
+                <p>Email: info@proyectohuellitas.org</p>
+                <p>Tel: +54 11 1234-5678</p>
+                <p>Buenos Aires, Argentina</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Proyecto Huellitas. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+     
+        document.addEventListener('DOMContentLoaded', function() {
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', function() {
+                    const faqItem = this.parentElement;
+                    const isActive = faqItem.classList.contains('active');
+                    
+                    
+                    document.querySelectorAll('.faq-item').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    
+                   
+                    if (!isActive) {
+                        faqItem.classList.add('active');
+                    }
+                });
+            });
+            
+           
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+    <script src="calculadora-donaciones.js"></script>
+    <script src="barras-progreso.js"></script>
+    <script src="alertas.js"></script>
+</body>
+</html>
