@@ -1,0 +1,83 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #9b59b6 0%, #e8b4f0 50%, #fce4ec 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+}
+
+.card {
+    background: rgba(142, 68, 173, 0.15);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 30px;
+    padding: 3rem 2.5rem;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(155, 89, 182, 0.4);
+}
+
+
+.foto-container {
+    margin-bottom: 1.5rem;
+}
+
+.foto-perfil {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #ffffff;
+    box-shadow: 0 5px 20px rgba(155, 89, 182, 0.5);
+}
+
+
+.nombre {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: #4a148c;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.5);
+}
+
+
+.descripcion {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #6a1b9a;
+    margin-bottom: 0.5rem;
+}
+
+.universidad {
+    font-size: 1rem;
+    color: #7b1fa2;
+    margin-bottom: 2.5rem;
+}
+
+.botones {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+}
+
+.boton-proyecto {
+    background: linear-gradient(135deg, #e1bee7, #f3e5f5);
+    color: #4a148c;
+    text-decoration: none;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    font-size: 1.1rem
+}
